@@ -71,3 +71,24 @@ Route::get('shopping-cart',function(){
 Route::get('checkout', function () {
     return view('banhang.checkout');
 });
+Route::get('about', function () {
+    return view('banhang.about');
+});
+Route::get('contacts', function () {
+    return view('banhang.contacts');
+});
+Route::get('login', function () {
+    return view('banhang.login');
+});
+Route::get('signup', function () {
+    return view('banhang.signup');
+});
+Route::get('product-type', function () {
+    return view('banhang.product_type');
+});
+Route::get('pricing', function () {
+    return view('banhang.pricing');
+});
+Route::get('404', function () {
+    return view('banhang.404');
+});
