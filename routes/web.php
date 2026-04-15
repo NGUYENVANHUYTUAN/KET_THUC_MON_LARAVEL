@@ -54,3 +54,20 @@ Route::put('/restaurant/{id}', [RestaurantController::class, 'update'])->name('r
 
 // Delete
 Route::delete('/restaurant/{id}', [RestaurantController::class, 'destroy'])->name('restaurant.destroy');
+
+// Route xem giao diện các trang web ban hàng
+Route::get('index', function () {
+    return view('banhang.index');
+});
+// 
+Route::get('product-detail', function () {
+    return view('banhang.product_detail');
+});
+
+Route::get('shopping-cart',function(){
+    return view('banhang.shopping_cart');
+});
+// 
+Route::get('checkout', function () {
+    return view('banhang.checkout');
+});
