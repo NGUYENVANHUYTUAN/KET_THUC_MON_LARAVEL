@@ -7,7 +7,7 @@
 			</div>
 			<div class="pull-right">
 				<div class="beta-breadcrumb font-large">
-					<a href="index.html">Home</a> / <span>Shopping Cart</span>
+					<a href="{{ route('banhang.index') }}">Home</a> / <span>Shopping Cart</span>
 				</div>
 			</div>
 			<div class="clearfix"></div>
@@ -35,7 +35,7 @@
 						<tr class="cart_item">
 							<td class="product-name">
 								<div class="media">
-									<img class="pull-left" src="assets/dest/images/shoping1.jpg" alt="">
+									<img class="pull-left" src="source/assets/dest/images/shoping1.jpg" alt="">
 									<div class="media-body">
 										<p class="font-large table-title">Men’s Belt</p>
 										<p class="table-option">Color: Red</p>
@@ -74,7 +74,7 @@
 						<tr class="cart_item">
 							<td class="product-name">
 								<div class="media">
-									<img class="pull-left" src="assets/dest/images/shoping2.jpg" alt="">
+									<img class="pull-left" src="source/assets/dest/images/shoping2.jpg" alt="">
 									<div class="media-body">
 										<p class="font-large table-title">Men’s Belt</p>
 										<p class="table-option">Color: Red</p>
@@ -113,7 +113,7 @@
 						<tr class="cart_item">
 							<td class="product-name">
 								<div class="media">
-									<img class="pull-left" src="assets/dest/images/shoping3.jpg" alt="">
+									<img class="pull-left" src="source/assets/dest/images/shoping3.jpg" alt="">
 									<div class="media-body">
 										<p class="font-large table-title">Men’s Belt</p>
 										<p class="table-option">Color: Red</p>

@@ -1,4 +1,4 @@
-@extends('banhang.layout.master')
+~@extends('banhang.layout.master')
 @section('content')
 <section class="bg-gray">
 	<div class="inner-header">

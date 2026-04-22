@@ -6,7 +6,9 @@ use App\Http\Controllers\HelloController;
 use App\Http\Controllers\GiaiController;
 use Illuminate\Http\Request;
 use App\Http\Controllers\RestaurantController;
-
+use App\Http\Controllers\AdminProductController;
+use App\Http\Controllers\AdminUserController;
+use App\Http\Controllers\AdminBillController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -32,7 +34,7 @@ Route::resource('cars', CarController::class);
 
 // ---------------KIỂM TRA ĐỀ B: RESTAURANT-------------
 // Home — all categories
-Route::get('/', [RestaurantController::class, 'index'])->name('restaurant.index');
+Route::get('/restaurant', [RestaurantController::class, 'index'])->name('restaurant.index');
 
 // Category listing
 Route::get('/category/{category}', [RestaurantController::class, 'category'])->name('restaurant.category');
@@ -56,39 +58,74 @@ Route::put('/restaurant/{id}', [RestaurantController::class, 'update'])->name('r
 Route::delete('/restaurant/{id}', [RestaurantController::class, 'destroy'])->name('restaurant.destroy');
 
 // Route xem giao diện các trang web ban hàng
-Route::get('index', function () {
-    return view('banhang.index');
-});
-// 
-Route::get('product-detail', function () {
-    return view('banhang.product_detail');
-});
+use App\Http\Controllers\PageController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\CategoryController;
 
-Route::get('shopping-cart',function(){
-    return view('banhang.shopping_cart');
+Route::get('/', [PageController::class, 'getIndex'])->name('banhang.index.root');
+Route::get('/trangchu', [PageController::class, 'getIndex'])->name('banhang.index');
+Route::get('/chitiet/{sanpham_id}', [PageController::class, 'getChiTiet'])->name('banhang.chitiet');
+Route::get('/add-to-cart/{id}', [PageController::class, 'addToCart'])->name('banhang.addtocart');
+Route::get('product-detail', [PageController::class, 'getProductDetail'])->name('banhang.product-detail');
+Route::get('shopping-cart', [PageController::class, 'getShoppingCart'])->name('banhang.shopping-cart');
+Route::get('checkout', [PageController::class, 'getCheckout'])->name('banhang.getdathang');
+Route::post('checkout', [PageController::class, 'postCheckout'])->name('banhang.postdathang');
+Route::get('/del-cart/{id}', [PageController::class, 'delCartItem'])->name('banhang.xoagiohang');
+Route::get('about', [PageController::class, 'getAbout'])->name('banhang.about');
+Route::get('contacts', [PageController::class, 'getContact'])->name('banhang.contacts');
+Route::get('login', [PageController::class, 'getLogin'])->name('banhang.login');
+Route::get('signup', [PageController::class, 'getSignup'])->name('banhang.signup');
+Route::get('product-type/{type}', [PageController::class, 'getProductType'])->name('banhang.product-type');
+
+//đăng ký và đăng nhập của khách hàng
+Route::get('/dangky',[PageController::class,'getSignin'])->name('getsignin');
+Route::post('/dangky',[PageController::class,'postSignin'])->name('postsignin');
+
+Route::get('/dangnhap',[PageController::class,'getLogin'])->name('getlogin');
+Route::post('/dangnhap',[PageController::class,'postLogin'])->name('postlogin');
+
+//đăng xuất
+Route::get('/dangxuat',[PageController::class,'getLogout'])->name('getlogout');
+
+// Login Admin
+Route::get('/admin/dangnhap',[UserController::class,'getLogin'])->name('admin.getLogin');
+Route::post('/admin/dangnhap',[UserController::class,'postLogin'])->name('admin.postLogin');
+Route::get('/admin/dangxuat',[UserController::class,'getLogout'])->name('admin.getLogout');
+
+// Group Admin
+Route::group(['prefix'=>'admin','middleware'=>'adminLogin'],function(){
+    Route::group(['prefix'=>'category'],function(){
+         Route::get('danhsach',[CategoryController::class,'getCateList'])->name('admin.getCateList');
+         Route::get('them',[CategoryController::class,'getCateAdd'])->name('admin.getCateAdd');
+         Route::post('them',[CategoryController::class,'postCateAdd'])->name('admin.postCateAdd');
+         Route::get('xoa/{id}',[CategoryController::class,'getCateDelete'])->name('admin.getCateDelete');
+         Route::get('sua/{id}',[CategoryController::class,'getCateEdit'])->name('admin.getCateEdit');
+         Route::post('sua/{id}',[CategoryController::class,'postCateEdit'])->name('admin.postCateEdit');
+     });
+
+     Route::group(['prefix'=>'product'],function(){
+         Route::get('danhsach',[AdminProductController::class,'getList'])->name('admin.product.list');
+         Route::get('them',[AdminProductController::class,'getAdd'])->name('admin.product.add');
+         Route::post('them',[AdminProductController::class,'postAdd']);
+         Route::get('xoa/{id}',[AdminProductController::class,'getDelete'])->name('admin.product.delete');
+         Route::get('sua/{id}',[AdminProductController::class,'getEdit'])->name('admin.product.edit');
+         Route::post('sua/{id}',[AdminProductController::class,'postEdit']);
+     });
+
+     Route::group(['prefix'=>'user'],function(){
+         Route::get('danhsach',[AdminUserController::class,'getList'])->name('admin.user.list');
+         Route::get('them',[AdminUserController::class,'getAdd'])->name('admin.user.add');
+         Route::post('them',[AdminUserController::class,'postAdd']);
+         Route::get('xoa/{id}',[AdminUserController::class,'getDelete'])->name('admin.user.delete');
+         Route::get('sua/{id}',[AdminUserController::class,'getEdit'])->name('admin.user.edit');
+         Route::post('sua/{id}',[AdminUserController::class,'postEdit']);
+     });
+
+     Route::group(['prefix'=>'bill'],function(){
+         Route::get('danhsach',[AdminBillController::class,'getList'])->name('admin.bill.list');
+         Route::get('chitiet/{id}',[AdminBillController::class,'getDetail'])->name('admin.bill.detail');
+         Route::get('xoa/{id}',[AdminBillController::class,'getDelete'])->name('admin.bill.delete');
+     });
 });
-// 
-Route::get('checkout', function () {
-    return view('banhang.checkout');
-});
-Route::get('about', function () {
-    return view('banhang.about');
-});
-Route::get('contacts', function () {
-    return view('banhang.contacts');
-});
-Route::get('login', function () {
-    return view('banhang.login');
-});
-Route::get('signup', function () {
-    return view('banhang.signup');
-});
-Route::get('product-type', function () {
-    return view('banhang.product_type');
-});
-Route::get('pricing', function () {
-    return view('banhang.pricing');
-});
-Route::get('404', function () {
-    return view('banhang.404');
-});
+Route::get('pricing', [PageController::class, 'getPricing'])->name('banhang.pricing');
+Route::get('404', [PageController::class, 'get404'])->name('banhang.404');
