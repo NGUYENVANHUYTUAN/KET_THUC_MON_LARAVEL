@@ -26,7 +26,7 @@ class UserController extends Controller
         );
         $credentials = array('email'=>$req->email,'password'=>$req->password);
         if(Auth::attempt($credentials)){
-            return redirect('/admin/category/danhsach')->with(['flag'=>'alert','message'=>'Đăng nhập thành công']);
+            return redirect()->route('admin.dashboard')->with(['flag'=>'alert','message'=>'Đăng nhập thành công']);
         }
         else{
             return redirect()->back()->with(['flag'=>'danger','thongbao'=>'Đăng nhập không thành công']);

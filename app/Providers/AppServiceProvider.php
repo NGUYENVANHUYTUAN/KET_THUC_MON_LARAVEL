@@ -23,12 +23,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        View::composer('banhang.layout.header', function ($view) {
+        View::composer('banhang.layout.master', function ($view) {
             $loai_sp = TypeProduct::all();
             $view->with('loai_sp', $loai_sp);
         });
 
-        View::composer(['banhang.layout.header', 'banhang.checkout'], function ($view) {
+        View::composer(['banhang.layout.master', 'banhang.checkout', 'banhang.shopping_cart'], function ($view) {
             if (Session::has('cart')) {
                 $oldCart = Session::get('cart');
                 $cart = new Cart($oldCart);

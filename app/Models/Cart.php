@@ -68,6 +68,20 @@ class Cart
 		$this->totalPrice -= $this->items[$id]['price'];
 		unset($this->items[$id]);
 	}
+	//cập nhật số lượng
+	public function updateQuantity($id, $qty){
+		if(array_key_exists($id, $this->items)){
+			$oldQty = $this->items[$id]['qty'];
+			$oldPrice = $this->items[$id]['price'];
+			
+			$this->items[$id]['qty'] = $qty;
+			$pricePerUnit = $this->items[$id]['item']->promotion_price == 0 ? $this->items[$id]['item']->unit_price : $this->items[$id]['item']->promotion_price;
+			$this->items[$id]['price'] = $pricePerUnit * $qty;
+			
+			$this->totalQty = $this->totalQty - $oldQty + $qty;
+			$this->totalPrice = $this->totalPrice - $oldPrice + $this->items[$id]['price'];
+		}
+	}
 
 
 }

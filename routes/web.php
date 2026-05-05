@@ -9,6 +9,8 @@ use App\Http\Controllers\RestaurantController;
 use App\Http\Controllers\AdminProductController;
 use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\AdminBillController;
+use App\Http\Controllers\AdminSlideController;
+use App\Http\Controllers\AdminCouponController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -71,8 +73,10 @@ Route::get('shopping-cart', [PageController::class, 'getShoppingCart'])->name('b
 Route::get('checkout', [PageController::class, 'getCheckout'])->name('banhang.getdathang');
 Route::post('checkout', [PageController::class, 'postCheckout'])->name('banhang.postdathang');
 Route::get('/del-cart/{id}', [PageController::class, 'delCartItem'])->name('banhang.xoagiohang');
+Route::get('/update-cart/{id}', [PageController::class, 'updateCart'])->name('banhang.updatecart');
 Route::get('about', [PageController::class, 'getAbout'])->name('banhang.about');
 Route::get('contacts', [PageController::class, 'getContact'])->name('banhang.contacts');
+Route::post('contacts', [PageController::class, 'postContact'])->name('banhang.contacts.post');
 Route::get('login', [PageController::class, 'getLogin'])->name('banhang.login');
 Route::get('signup', [PageController::class, 'getSignup'])->name('banhang.signup');
 Route::get('product-type/{type}', [PageController::class, 'getProductType'])->name('banhang.product-type');
@@ -93,7 +97,11 @@ Route::post('/admin/dangnhap',[UserController::class,'postLogin'])->name('admin.
 Route::get('/admin/dangxuat',[UserController::class,'getLogout'])->name('admin.getLogout');
 
 // Group Admin
+use App\Http\Controllers\AdminDashboardController;
+
 Route::group(['prefix'=>'admin','middleware'=>'adminLogin'],function(){
+    Route::get('/', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
+
     Route::group(['prefix'=>'category'],function(){
          Route::get('danhsach',[CategoryController::class,'getCateList'])->name('admin.getCateList');
          Route::get('them',[CategoryController::class,'getCateAdd'])->name('admin.getCateAdd');
@@ -123,9 +131,50 @@ Route::group(['prefix'=>'admin','middleware'=>'adminLogin'],function(){
 
      Route::group(['prefix'=>'bill'],function(){
          Route::get('danhsach',[AdminBillController::class,'getList'])->name('admin.bill.list');
+          Route::get('suly',[AdminBillController::class,'getProcess'])->name('admin.bill.process');
          Route::get('chitiet/{id}',[AdminBillController::class,'getDetail'])->name('admin.bill.detail');
          Route::get('xoa/{id}',[AdminBillController::class,'getDelete'])->name('admin.bill.delete');
+          Route::post('status/{id}',[AdminBillController::class,'postUpdateStatus'])->name('admin.bill.status');
+     });
+
+     Route::group(['prefix'=>'slide'],function(){
+         Route::get('danhsach',[AdminSlideController::class,'getList'])->name('admin.slide.list');
+         Route::get('them',[AdminSlideController::class,'getAdd'])->name('admin.slide.add');
+         Route::post('them',[AdminSlideController::class,'postAdd']);
+         Route::get('xoa/{id}',[AdminSlideController::class,'getDelete'])->name('admin.slide.delete');
+         Route::get('sua/{id}',[AdminSlideController::class,'getEdit'])->name('admin.slide.edit');
+         Route::post('sua/{id}',[AdminSlideController::class,'postEdit']);
+     });
+
+     Route::group(['prefix'=>'contact'],function(){
+         Route::get('danhsach',[AdminBillController::class,'getContactList'])->name('admin.contact.list');
+         Route::get('chitiet/{id}',[AdminBillController::class,'getContactDetail'])->name('admin.contact.detail');
+         Route::post('reply/{id}',[AdminBillController::class,'postContactReply'])->name('admin.contact.reply');
+         Route::get('xoa/{id}',[AdminBillController::class,'getContactDelete'])->name('admin.contact.delete');
+     });
+
+     Route::group(['prefix'=>'coupon'],function(){
+         Route::get('danhsach',[AdminCouponController::class,'getList'])->name('admin.coupon.list');
+         Route::get('them',[AdminCouponController::class,'getAdd'])->name('admin.coupon.add');
+         Route::post('them',[AdminCouponController::class,'postAdd'])->name('admin.coupon.postAdd');
+         Route::get('xoa/{id}',[AdminCouponController::class,'getDelete'])->name('admin.coupon.delete');
      });
 });
 Route::get('pricing', [PageController::class, 'getPricing'])->name('banhang.pricing');
 Route::get('404', [PageController::class, 'get404'])->name('banhang.404');
+Route::get('order-tracking', [PageController::class, 'getOrderTracking'])->name('banhang.order-tracking');
+Route::post('order-review/{id}', [PageController::class, 'postOrderReview'])->name('banhang.order-review');
+Route::get('wishlist', [App\Http\Controllers\PageController::class, 'getWishlist'])->name('banhang.wishlist');
+Route::get('add-wishlist/{id}', [App\Http\Controllers\PageController::class, 'addToWishlist'])->name('banhang.add-wishlist');
+Route::get('del-wishlist/{id}', [App\Http\Controllers\PageController::class, 'removeFromWishlist'])->name('banhang.del-wishlist');
+
+// Quên mật khẩu
+Route::get('forget-password', [PageController::class, 'getInputEmail'])->name('getForgetPassword');
+Route::post('forget-password', [PageController::class, 'postInputEmail'])->name('postInputEmail');
+
+// Thông tin cá nhân
+Route::get('profile', [PageController::class, 'getProfile'])->name('banhang.profile');
+Route::post('profile', [PageController::class, 'postProfile'])->name('banhang.post-profile');
+
+// Coupon
+Route::get('check-coupon', [PageController::class, 'checkCoupon'])->name('banhang.check-coupon');
